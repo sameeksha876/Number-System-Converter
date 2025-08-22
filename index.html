@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number System Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+      text-align: center;
+      width: 400px;
+    }
+
+    h2 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 2px solid transparent;
+    }
+
+    input.invalid {
+      border: 2px solid #ef4444; /* red for invalid */
+    }
+
+    select {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+    }
+
+    .output {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .output div {
+      background: #334155;
+      padding: 8px;
+      border-radius: 6px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Number Converter</h2>
+    <label for="number">Enter Number:</label>
+    <input type="text" id="number" placeholder="Enter a number...">
+
+    <label for="base">Select Base:</label>
+    <select id="base">
+      <option value="2">Binary</option>
+      <option value="10" selected>Decimal</option>
+      <option value="8">Octal</option>
+      <option value="16">Hexadecimal</option>
+    </select>
+
+    <div class="output">
+      <h3>Converted Values:</h3>
+      <div id="binary">Binary: </div>
+      <div id="decimal">Decimal: </div>
+      <div id="octal">Octal: </div>
+      <div id="hexadecimal">Hexadecimal: </div>
+    </div>
+  </div>
+
+  <script>
+    const numberInput = document.getElementById("number");
+    const baseSelect = document.getElementById("base");
+
+    function convertNumber() {
+      let value = numberInput.value.trim();
+      let base = parseInt(baseSelect.value);
+
+      if (value === "") {
+        updateOutput("", "", "", "");
+        numberInput.classList.remove("invalid");
+        return;
+      }
+
+      // regex to validate input depending on base
+      const regexMap = {
+        2: /^[0-1]+$/,
+        8: /^[0-7]+$/,
+        10: /^[0-9]+$/,
+        16: /^[0-9a-fA-F]+$/
+      };
+
+      if (!regexMap[base].test(value)) {
+        numberInput.classList.add("invalid");
+        updateOutput("Invalid", "Invalid", "Invalid", "Invalid");
+        return;
+      } else {
+        numberInput.classList.remove("invalid");
+      }
+
+      let decimal = parseInt(value, base);
+
+      updateOutput(
+        decimal.toString(2),
+        decimal.toString(10),
+        decimal.toString(8),
+        decimal.toString(16).toUpperCase()
+      );
+    }
+
+    function updateOutput(bin, dec, oct, hex) {
+      document.getElementById("binary").textContent = "Binary: " + bin;
+      document.getElementById("decimal").textContent = "Decimal: " + dec;
+      document.getElementById("octal").textContent = "Octal: " + oct;
+      document.getElementById("hexadecimal").textContent = "Hexadecimal: " + hex;
+    }
+
+    numberInput.addEventListener("input", convertNumber);
+    baseSelect.addEventListener("change", convertNumber);
+  </script>
+</body>
+</html>
